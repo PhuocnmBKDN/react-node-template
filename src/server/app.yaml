@@ -1,0 +1,21 @@
+# Cấu hình môi trường chạy cho NodeJS
+runtime: nodejs20
+
+# Sử dụng gói F1 (mức thấp nhất và rẻ nhất, nằm trong diện Free Tier của GCP nếu thỏa mãn điều kiện)
+instance_class: F1
+
+# Định nghĩa lệnh khởi chạy ứng dụng thay thế cho npm start nếu cần
+# Dự án mẫu chạy file index.js tại root của thư mục server
+entrypoint: node index.js
+
+# Các biến môi trường cần thiết cho dự án mẫu
+env_variables:
+  NODE_ENV: 'production'
+  # Mặc định App Engine mở port 8080, dự án mẫu sẽ tự động đọc port này qua process.env.PORT
+  PORT: '8080' 
+
+# Cấu hình tự động tăng giảm instance (Scaling) để tối ưu chi phí demo
+automatic_scaling:
+  min_instances: 1 # Tự động tắt ứng dụng về 0 khi không có request để tiết kiệm tiền
+  max_instances: 1 # Giới hạn tối đa 2 instances để không bị vọt chi phí ngoài ý muốn
+  target_cpu_utilization: 0.65
